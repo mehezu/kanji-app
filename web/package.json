@@ -1,0 +1,3 @@
+{"name":"kigumi-web","private":true,"type":"module","scripts":{"build":"node build.mjs","test":"node --test test/*.test.mjs"},
+"dependencies":{"preact":"^10","ts-fsrs":"6.0.1","wanakana":"^5"},
+"devDependencies":{"esbuild":"^0.25","@fontsource/klee-one":"*","@fontsource/shippori-mincho":"*","@fontsource/yuji-syuku":"*","@fontsource-variable/familjen-grotesk":"*"}}
