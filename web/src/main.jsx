@@ -11,8 +11,7 @@ import { Browse, List, Practice, Mix, Stats, Settings, Welcome, Token, Loading }
 
 const PAGES = { study: Study, lessons: Lessons, learn: Learn, item: Item, list: List, mix: Mix, settings: Settings, token: Token };
 const TABS = { home: [Home, 'Home'], find: [Browse, 'Browse'], practice: [Practice, 'Practice'], stats: [Stats, 'Stats'] };
-const mq = matchMedia('(prefers-color-scheme: dark)');
-function paint() { const d = db.set.theme === 'dark' || (db.set.theme === 'auto' && mq.matches); const v = d ? 'dark' : 'light'; if (document.documentElement.dataset.theme !== v) { document.documentElement.dataset.theme = v; P.theme(d); } }
+function paint() { const d = db.set.theme === 'dark' || (db.set.theme === 'auto' && P.isDark()); const v = d ? 'dark' : 'light'; if (document.documentElement.dataset.theme !== v) { document.documentElement.dataset.theme = v; P.theme(d); } }
 function App() {
   const [, tick] = useState(0);
   onBump(() => { paint(); tick((n) => n + 1); });
@@ -25,6 +24,6 @@ function App() {
   return <>{body}{nav.toast && <div class="toast" role="status">{nav.toast}</div>}</>;
 }
 setPlatform(nativePlatform());
-start(); paint(); mq.addEventListener?.('change', paint);
+start(); paint(); window.__kg.dark = paint;
 render(<App />, document.getElementById('app'));
 requestAnimationFrame(() => P.ready());

@@ -14,6 +14,6 @@
     setToken: (t) => (t ? localStorage.setItem('tok', t) : localStorage.removeItem('tok')), hasToken: () => !!localStorage.getItem('tok'),
     speak: (t) => { (w.__said = w.__said || []).push(t); }, setReminder: (...a) => { w.__rem = a; }, ready: () => { w.__ready = 1; }, info: () => '{"web":"dev","shell":"dev"}',
     checkUpdate: () => {}, applyWeb: () => location.reload(), installShell: () => {}, saveFile: (n, t) => { w.__file = [n, t]; }, pickFile: () => {}, takeFile: () => w.__file[1],
-    autoBackup: (t) => localStorage.setItem('auto', t), readAutoBackup: () => localStorage.getItem('auto') || '', setBars: () => {}, copy: (t) => { w.__copied = t; }, buzz: () => {},
+    autoBackup: (t) => localStorage.setItem('auto', t), readAutoBackup: () => localStorage.getItem('auto') || '', setBars: () => {}, isDark: () => matchMedia('(prefers-color-scheme: dark)').matches, copy: (t) => { w.__copied = t; }, buzz: () => {},
   };
 })();

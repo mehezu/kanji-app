@@ -31,3 +31,6 @@ Only if `android/` changed: `ANDROID_HOME=... KIGUMI_KEYS=... scripts/release.sh
 
 ## WaniKani limits worth remembering
 60 requests a minute. A review is accepted only when `available_at` has passed, and `created_at` must be later than it. Lessons can start only once unlocked. Review history isn't available.
+
+## Testing the Android side without a phone
+A software emulator works, slowly: `ANDROID_I_WANT_MY_TCG=yes emulator -avd ... -no-window -accel off` with `system-images;android-30;default;x86_64`. Build a copy with the hosts in `Net.java` and `Updater.java` pointed at a local server (10.0.2.2) running `mock-wk.mjs`, and a longer start-up watchdog.

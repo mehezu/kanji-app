@@ -344,7 +344,7 @@ export const STRENGTH = ['Not started', 'Fresh', 'Growing', 'Solid', 'Deep'];
 export function levelBars(view = 'wk') {
   const out = [], top = Math.min(maxLevel(), Math.max(userLevel(), db.set.ahead || db.demo ? appLevel() : 0));
   const les = new Set(lessons().map((s) => s.id));
-  for (let L = 1; L <= top; L++) for (const t of ['r', 'k', 'v']) {
+  for (let L = top; L >= 1; L--) for (const t of ['r', 'k', 'v']) {
     const ss = (byLevel().get(L) || []).filter((s) => (t === 'v' ? s.t === 'v' || s.t === 'n' : s.t === t));
     if (!ss.length) continue;
     const b = view === 'wk' ? [0, 0, 0, 0, 0, 0, 0] : [0, 0, 0, 0, 0, 0]; // wk: passed, A4..A1, lesson, locked

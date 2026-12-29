@@ -42,6 +42,7 @@ export function nativePlatform() {
     takeFile: () => N.takeFile(),
     autoBackup: (text) => N.autoBackup(text),
     readAutoBackup: () => N.readAutoBackup(),
+    isDark: () => N.isDark(),
     theme: (dark) => N.setBars(dark),
     copy: (t) => N.copy(t),
     buzz: () => N.buzz(),

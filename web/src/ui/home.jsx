@@ -57,7 +57,7 @@ function Levels() {
   const [view, set] = useState(db.demo ? 'me' : meta('barView') || 'wk'), bars = St.levelBars(view);
   return <section class="block">
     <div class="row"><h2>Level progress</h2><span class="grow" />{!db.demo && <Seg label="Show stages from" v={view} opts={[['wk', 'WaniKani'], ['me', 'Memory']]} on={set} />}</div>
-    {bars.slice(-9).map((b) => <button class="lvl" key={b.l + b.t} onClick={() => go('list', { l: b.l, t: b.t })} aria-label={`Level ${b.l} ${NAME[b.t]}: ${b.b.map((n, i) => (n ? `${n} ${LBL[view][i]}` : '')).filter(Boolean).join(', ')}`}>
+    {bars.slice(0, 12).map((b) => <button class="lvl" key={b.l + b.t} onClick={() => go('list', { l: b.l, t: b.t })} aria-label={`Level ${b.l} ${NAME[b.t]}: ${b.b.map((n, i) => (n ? `${n} ${LBL[view][i]}` : '')).filter(Boolean).join(', ')}`}>
       <span class="name">Lvl {b.l} {NAME[b.t]}</span>
       <span class={`track ${view} t-${b.t}`}>
         {b.b.map((n, i) => (n ? <i class={'s' + i} style={{ flexGrow: n }}><em>{n}</em></i> : null))}

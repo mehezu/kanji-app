@@ -7,6 +7,7 @@ import android.content.ClipData;
 import android.content.ClipboardManager;
 import android.content.Intent;
 import android.content.pm.PackageManager;
+import android.content.res.Configuration;
 import android.graphics.Color;
 import android.graphics.Insets;
 import android.net.Uri;
@@ -86,6 +87,7 @@ public final class MainActivity extends Activity {
     WebSettings s = web.getSettings();
     s.setJavaScriptEnabled(true); s.setMediaPlaybackRequiresUserGesture(false);
     s.setAllowFileAccess(false); s.setAllowContentAccess(false); s.setGeolocationEnabled(false);
+    if (Build.VERSION.SDK_INT >= 29 && Build.VERSION.SDK_INT < 33) s.setForceDark(WebSettings.FORCE_DARK_OFF); // the page has its own dark theme
     web.setOverScrollMode(View.OVER_SCROLL_NEVER);
     web.addJavascriptInterface(new Bridge(), "Native");
     web.setWebViewClient(new WebViewClient() {
@@ -145,6 +147,7 @@ public final class MainActivity extends Activity {
     if (leftAt > 0 && System.currentTimeMillis() - leftAt > 600000 && up.pending() > 0) load();
     else if (isReady && leftAt > 0) js("resume");
   }
+  @Override public void onConfigurationChanged(Configuration c) { super.onConfigurationChanged(c); js("dark"); }
   @Override protected void onPause() { super.onPause(); leftAt = System.currentTimeMillis(); js("pause"); }
   @Override protected void onDestroy() {
     if (live == this) live = null;
@@ -223,6 +226,7 @@ public final class MainActivity extends Activity {
       });
     }
     private void say(String t) { if (ttsOk) tts.speak(t, TextToSpeech.QUEUE_FLUSH, null, "s"); else tell("Add a Japanese voice in your phone’s text-to-speech settings"); }
+    @JavascriptInterface public boolean isDark() { return (getResources().getConfiguration().uiMode & Configuration.UI_MODE_NIGHT_MASK) == Configuration.UI_MODE_NIGHT_YES; }
     @JavascriptInterface public void setBars(boolean dark) {
       ui.post(() -> {
         int bg = Color.parseColor(dark ? "#17212b" : "#eef1ee");
