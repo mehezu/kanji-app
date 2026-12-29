@@ -34,3 +34,6 @@ Only if `android/` changed: `ANDROID_HOME=... KIGUMI_KEYS=... scripts/release.sh
 
 ## Testing the Android side without a phone
 A software emulator works, slowly: `ANDROID_I_WANT_MY_TCG=yes emulator -avd ... -no-window -accel off` with `system-images;android-30;default;x86_64`. Build a copy with the hosts in `Net.java` and `Updater.java` pointed at a local server (10.0.2.2) running `mock-wk.mjs`, and a longer start-up watchdog.
+
+## Browser demo
+`cd web && node preview/build.mjs <outdir>` builds the demo as a normal web page (made-up items, no sync) for looking at the app on a computer.

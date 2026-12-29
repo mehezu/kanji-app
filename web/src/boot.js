@@ -15,6 +15,7 @@ const errors = [];
 
 export function start() {
   D.openDb(localDemo());
+  if (db.demo && !db.subj.size) loadDemo(D);
   Sy.onStatus(() => bump());
   const kg = (window.__kg = window.__kg || {});
   kg.back = () => {

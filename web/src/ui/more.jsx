@@ -109,7 +109,7 @@ export function Settings() {
       <Opt col t="Kanji font" d="Changing it up helps you recognise a kanji anywhere, not only in one font."><Seg label="Kanji font" v={s.font} opts={[['textbook', 'Textbook'], ['gothic', 'Screen'], ['mincho', 'Print'], ['mix', 'Change it up']]} on={(font) => u({ font })} /></Opt>
       <p class={'sample f-' + (s.font === 'mix' ? 'brush' : s.font)} lang="ja">木を見て森を見ず</p></section>
     <section class="block"><h2>Account and backup</h2>
-      {db.demo ? <><p>You’re in the demo.</p><button onClick={leaveDemo}>Connect WaniKani</button></> : <><p>{user?.name}, WaniKani level {user?.level}. Content up to level {user?.max}.</p>
+      {db.demo ? <><p>You’re in the demo.</p>{P.preview ? <p class="dim">Connecting WaniKani only works in the phone app.</p> : <button onClick={leaveDemo}>Connect WaniKani</button>}</> : <><p>{user?.name}, WaniKani level {user?.level}. Content up to level {user?.max}.</p>
         {notes.length > 0 && <details><summary>Sync notes ({notes.length})</summary>{[...notes].reverse().map((n) => <p class="dim">{new Date(n.t).toLocaleString()}: {n.m}</p>)}</details>}
         <div class="row wrap"><button class="ghost" onClick={() => go('token')}>Change token</button><button class="ghost" onClick={() => { makeBackup(); }}>Save a backup</button><button class="ghost" onClick={() => P.pickFile()}>Restore a backup</button></div>
         <button class="link danger" onClick={() => setOut(true)}>Disconnect and erase this phone’s copy</button></>}</section>
