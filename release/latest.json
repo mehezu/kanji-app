@@ -1,5 +1,5 @@
 {
-  "web": { "version": 2, "file": "web-2.zip", "sha256": "41cfb75f88d8db3c5ae9515db42ef21781a348b567a06307fc430f049e2c079c", "minShell": 1 },
-  "shell": { "version": 2, "file": "kigumi-2.apk", "sha256": "0180555632fc1a6a9bed29ac377e4142033f56205d59e44dbe0b6169ab664838" },
+  "web": { "version": 3, "file": "web-3.zip", "sha256": "f3f5ab46157735d2ff109dec73c0272e5235f38f85956aecb4bc83082f1919d1", "minShell": 3 },
+  "shell": { "version": 3, "file": "kigumi-3.apk", "sha256": "4af3208b7e9fd009c8ec7b39ded71f8eca7d120b3ff28be1056790a0162dec10" },
   "notes": "First version."
 }

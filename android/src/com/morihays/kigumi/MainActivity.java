@@ -88,7 +88,7 @@ public final class MainActivity extends Activity {
     s.setJavaScriptEnabled(true); s.setMediaPlaybackRequiresUserGesture(false);
     s.setAllowFileAccess(false); s.setAllowContentAccess(false); s.setGeolocationEnabled(false);
     if (Build.VERSION.SDK_INT >= 29 && Build.VERSION.SDK_INT < 33) s.setForceDark(WebSettings.FORCE_DARK_OFF); // the page has its own dark theme
-    web.setOverScrollMode(View.OVER_SCROLL_NEVER);
+    web.setDefaultFocusHighlightEnabled(false); web.setOverScrollMode(View.OVER_SCROLL_NEVER);
     web.addJavascriptInterface(new Bridge(), "Native");
     web.setWebViewClient(new WebViewClient() {
       @Override public WebResourceResponse shouldInterceptRequest(WebView v, WebResourceRequest r) { return serve(r.getUrl()); }

@@ -122,7 +122,7 @@ final class Net {
       if (f.length() > 0) return all(new FileInputStream(f), 8 << 20);
       byte[] b = get(u, 8 << 20);
       dir.mkdirs();
-      File t = File.createTempFile("m", null, dir);
+      File t = File.createTempFile("media", null, dir);
       try (FileOutputStream o = new FileOutputStream(t)) { o.write(b); }
       t.renameTo(f);
       return b;
