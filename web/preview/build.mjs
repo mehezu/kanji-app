@@ -7,10 +7,10 @@ execFileSync('node', ['build.mjs', out]); execFileSync('node', ['fonts.mjs', tmp
 const chars = new Set([...(readFileSync('src/demo.js', 'utf8') + '木を見て森を見ず')].map((c) => c.codePointAt(0)).filter((c) => c > 0x2e7f));
 const need = (b) => b.match(/unicode-range:([^}]+)/)[1].split(',').some((r) => { const [a, z] = r.trim().slice(2).split('-').map((x) => parseInt(x, 16)); return [...chars].some((c) => c >= a && c <= (z || a)); });
 const css = readFileSync(tmp + '/fonts.css', 'utf8').split('\n').filter((l) => l && need(l));
-for (const l of css) { const f = l.match(/url\(([^)]+)\)/)[1]; copyFileSync(`${tmp}/${f}`, `${out}/${f}`); }
-copyFileSync(tmp + '/familjen.woff2', out + '/familjen.woff2'); copyFileSync('preview/shim.js', out + '/shim.js');
-writeFileSync(out + '/fonts.css', css.join('\n'));
-writeFileSync(out + '/app.css', readFileSync(out + '/app.css', 'utf8').replaceAll('/fonts/', '') + '#strip{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:4px 16px;padding:4px 16px;background:var(--soft);font-size:15px;min-height:52px}.study{height:calc(100dvh - 54px)}@media(max-width:560px){.study{height:calc(100dvh - 100px)}}');
+const uri = (f) => 'data:font/woff2;base64,' + readFileSync(`${tmp}/${f}`).toString('base64');
+copyFileSync('preview/shim.js', out + '/shim.js');
+writeFileSync(out + '/fonts.css', css.map((l) => l.replace(/url\(([^)]+)\)/, (_, f) => `url(${uri(f)})`)).join('\n'));
+writeFileSync(out + '/app.css', readFileSync(out + '/app.css', 'utf8').replace(/\/fonts\/familjen\.woff2/g, uri('familjen.woff2')) + '#strip{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:4px 16px;padding:4px 16px;background:var(--soft);font-size:15px;min-height:52px}.study{height:calc(100dvh - 54px)}@media(max-width:560px){.study{height:calc(100dvh - 100px)}}');
 writeFileSync(out + '/index.html', `<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Kigumi demo</title>
 <meta name="claude:search" content="A clickable demo of Kigumi, a personal kanji flashcard app. Study lessons and reviews with made-up items, grade yourself Again, Hard, Good or Easy, and skip ahead a day to see what comes back.">
